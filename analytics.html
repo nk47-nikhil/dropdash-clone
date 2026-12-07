@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dropdash - Analytics</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <a href="analytics.html" class="logo"><img src="assets/dropdash_logo_dark.png" alt="dropdash"></a>
+    <span class="logo-divider"></span>
+    <span class="tagline">B2B Marketplace</span>
+
+    <div class="search" id="search">
+      <button type="button" class="search-type" data-pop="search-menu">
+        <span id="search-type-label">Phone No</span>
+        <svg class="ic"><use href="#i-down"/></svg>
+      </button>
+      <span class="search-sep"></span>
+      <input type="text" id="search-input" placeholder="Enter Phone No" autocomplete="off">
+      <button type="button" class="search-btn" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
+
+      <div class="pop search-menu" id="search-menu">
+        <button type="button">DD Id</button>
+        <button type="button">Order Id</button>
+        <button type="button">Phone No</button>
+        <button type="button">AWB No</button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="welcome">Welcome, <b>Niishant</b></div>
+      <button type="button" class="icon-btn" data-drawer="help-drawer" aria-label="Get Help"><svg class="ic"><use href="#i-support"/></svg></button>
+      <button type="button" class="icon-btn" data-pop="profile-menu" aria-label="Profile"><svg class="ic"><use href="#i-person"/></svg></button>
+    </div>
+
+    <div class="pop profile-menu" id="profile-menu">
+      <div class="profile-title">Profile</div>
+      <ul class="profile-info">
+        <li>ID : 7088</li>
+        <li>User Name : Niishant Bhaskar</li>
+        <li>Ph. No. : 9548833953</li>
+        <li>Email : royalnishant934@gmail.com</li>
+      </ul>
+      <button type="button"><svg class="ic"><use href="#i-billing"/></svg>Billing Address</button>
+      <button type="button"><svg class="ic"><use href="#i-rupee"/></svg>Payments</button>
+      <button type="button"><svg class="ic"><use href="#i-database"/></svg>GST Details</button>
+      <button type="button"><svg class="ic"><use href="#i-calculate"/></svg>Calculator</button>
+      <button type="button"><svg class="ic"><use href="#i-lock"/></svg>Change Password</button>
+      <button type="button" class="logout"><svg class="ic"><use href="#i-logout"/></svg>Logout</button>
+    </div>
+  </header>
+
+  <!-- ===== Sidebar (expands on hover) ===== -->
+  <nav class="sidebar">
+    <a href="#"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
+    <a href="analytics.html" class="active"><svg class="ic"><use href="#i-analytics"/></svg><span>Analytics</span></a>
+    <a href="#"><svg class="ic"><use href="#i-orders"/></svg><span>Orders</span></a>
+    <a href="index.html"><svg class="ic"><use href="#i-shipment"/></svg><span>Shipment</span></a>
+    <a href="#"><svg class="ic"><use href="#i-ext-orders"/></svg><span>External Orders</span></a>
+    <a href="#"><svg class="ic"><use href="#i-ext-shipment"/></svg><span>External Shipment</span></a>
+    <a href="#"><svg class="ic"><use href="#i-manage"/></svg><span>Manage Product</span></a>
+    <a href="#"><svg class="ic"><use href="#i-flame"/></svg><span>Winning Ads</span></a>
+    <a href="#"><svg class="ic"><use href="#i-source"/></svg><span>Source A Product</span></a>
+    <a href="#"><svg class="ic"><use href="#i-rto"/></svg><span>RTO Intelligence<svg class="caret"><use href="#i-caret"/></svg></span></a>
+    <a href="#"><svg class="ic"><use href="#i-ndr"/></svg><span>NDR</span></a>
+    <!-- Labels below are placeholders: they are off-screen in the reference screenshots -->
+    <a href="#"><svg class="ic"><use href="#i-billing"/></svg><span>Billing</span></a>
+    <a href="#"><svg class="ic"><use href="#i-storefront"/></svg><span>Store</span></a>
+    <a href="#"><svg class="ic"><use href="#i-downloads"/></svg><span>Downloads</span></a>
+    <a href="#"><svg class="ic"><use href="#i-settings"/></svg><span>Settings</span></a>
+  </nav>
+
+  <!-- ===== Content ===== -->
+  <main class="content">
+
+    <div class="title-row">
+      <h1>Analytics</h1>
+      <div class="title-actions">
+        <div class="control store">
+          <button type="button" class="control-btn" data-pop="store-menu">
+            <svg class="ic lead"><use href="#i-store"/></svg>
+            <span id="store-label" class="placeholder">Store</span>
+            <svg class="ic chevron"><use href="#i-down"/></svg>
+          </button>
+          <div class="pop store-menu" id="store-menu">
+            <button type="button">My Store - (79181) - (Active)</button>
+          </div>
+        </div>
+
+        <div class="control date">
+          <div class="control-btn">
+            <button type="button" class="date-open" data-pop="calendar">
+              <svg class="ic lead"><use href="#i-calendar"/></svg>
+              <span id="date-label"></span>
+            </button>
+            <button type="button" class="date-clear" id="date-clear" aria-label="Clear dates"><svg class="ic"><use href="#i-trash"/></svg></button>
+          </div>
+          <div class="pop calendar" id="calendar">
+            <ul class="presets">
+              <li><button type="button" data-preset="today">Today</button></li>
+              <li><button type="button" data-preset="yesterday">Yesterday</button></li>
+              <li><button type="button" data-preset="lastWeek">Last Week</button></li>
+              <li><button type="button" data-preset="last7">Last 7 Days</button></li>
+              <li><button type="button" data-preset="thisMonth">This Month</button></li>
+              <li><button type="button" data-preset="lastMonth">Last Month</button></li>
+            </ul>
+            <div class="month">
+              <div class="month-head">
+                <div id="month-title"></div>
+                <div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+              </div>
+              <div class="days" id="days"></div>
+            </div>
+            <button type="button" class="cal-nav prev" data-step="-1" aria-label="Previous month"></button>
+            <button type="button" class="cal-nav next" data-step="1" aria-label="Next month"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="card filters">
+      <label><span>Order Status</span>
+        <select><option>Select</option><option>All</option><option>New</option><option>Shipped</option></select>
+      </label>
+      <label><span>Payment Method</span>
+        <select><option>Select</option><option>COD</option><option>Prepaid</option></select>
+      </label>
+      <label><span>Order Group</span>
+        <select><option>On All Order (All Synced Orders)</option><option>On Closed Order (Delivered + RTO Orders)</option></select>
+      </label>
+      <label><span>Product Name</span>
+        <button type="button" class="product-field" data-drawer="product-drawer">
+          <span id="product-label">Select Product</span><svg class="ic"><use href="#i-down"/></svg>
+        </button>
+      </label>
+      <div class="note"><svg class="ic"><use href="#i-info"/></svg>All metrics based on synced orders only.</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat purple"><h3>Synced Orders</h3><strong>0</strong><p class="sync">0 - <em>Failed To Sync</em></p></article>
+      <article class="stat blue"><h3>Margin %</h3><strong>₹ 0</strong><p>0 % Margin</p></article>
+      <article class="stat green"><h3>Delivered %</h3><strong>0%</strong><p>0 Orders Delivered</p></article>
+      <article class="stat red"><h3>RTO %</h3><strong>0%</strong><p>0 Order RTO</p></article>
+      <article class="stat orange"><h3>NDR %</h3><strong>0%</strong><p>0 Order NDR</p></article>
+    </section>
+
+    <section class="duo">
+      <article class="card chart"><h2>Order Analysis</h2><div class="no-data"><i></i>No Data</div></article>
+      <article class="card chart"><h2>Delivery Performance</h2><div class="no-data"><i></i>No Data</div></article>
+    </section>
+
+    <section class="card table-card product-table">
+      <div class="table-head">
+        <h2>Product Analysis</h2>
+        <div class="pager">
+          Showing <select><option>5</option><option>10</option><option>25</option><option>50</option></select> of 0
+          <button type="button" aria-label="Previous"><svg class="ic"><use href="#i-left"/></svg></button>
+          <button type="button" aria-label="Next"><svg class="ic"><use href="#i-right"/></svg></button>
+          <button type="button" class="export" data-name="product-analysis" aria-label="Download"><svg class="ic"><use href="#i-download"/></svg></button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <colgroup><col style="width:18.8%"><col style="width:11.2%"><col style="width:18.5%"><col style="width:9.2%"><col style="width:11.45%"><col style="width:13.85%"><col style="width:8.4%"><col></colgroup>
+          <thead><tr><th>Product Name</th><th>Orders</th><th>Order Share %</th><th>GMV</th><th>Margin</th><th>Delivered</th><th>RTO</th><th>NDR</th></tr></thead>
+          <tbody><tr><td colspan="8">No Data</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="quad">
+      <article class="card chart"><h2>Orders by Payment Mode</h2><div class="no-data"><i></i>No Data</div></article>
+      <article class="card chart"><h2>Orders by Confirmation Status</h2><div class="no-data"><i></i>No Data</div></article>
+      <article class="card chart"><h2>Delivery VS RTO</h2><div class="no-data"><i></i>No Data</div></article>
+      <article class="card chart"><h2>Confirmed orders by status</h2><div class="no-data"><i></i>No Data</div></article>
+    </section>
+
+    <section class="card table-card state-table">
+      <div class="table-head">
+        <h2>Delivery by State</h2>
+        <div class="pager">
+          Showing <select><option>5</option><option>10</option><option>25</option><option>50</option></select> of 0
+          <button type="button" aria-label="Previous"><svg class="ic"><use href="#i-left"/></svg></button>
+          <button type="button" aria-label="Next"><svg class="ic"><use href="#i-right"/></svg></button>
+          <button type="button" class="export" data-name="delivery-by-state" aria-label="Download"><svg class="ic"><use href="#i-download"/></svg></button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <colgroup><col style="width:16.5%"><col style="width:31.4%"><col style="width:23.45%"><col style="width:14.2%"><col></colgroup>
+          <thead><tr><th>State</th><th>Order Share %</th><th>Delivered</th><th>RTO</th><th>NDR</th></tr></thead>
+          <tbody><tr><td colspan="5">No Data</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Drawers ===== -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer help" id="help-drawer">
+    <div class="drawer-head"><h2>Get Help</h2><button type="button" class="drawer-close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="help-row">
+      <svg class="ic"><use href="#i-call"/></svg>
+      <div><span>Call Us</span><a href="tel:+919205055525">+91-9205055525</a></div>
+      <small>Mon - Sat, 10am - 7pm</small>
+    </div>
+    <div class="help-row">
+      <svg class="ic"><use href="#i-mail"/></svg>
+      <div><span>Mail Us</span><a href="mailto:support@dropdash.co">support@dropdash.co</a></div>
+    </div>
+  </aside>
+
+  <aside class="drawer product" id="product-drawer">
+    <div class="drawer-head"><h2>Product Search</h2><button type="button" class="drawer-close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="product-search"><svg class="ic"><use href="#i-search"/></svg><input type="text" id="product-query" placeholder="Search by product name" autocomplete="off"></div>
+    <div class="product-list">
+      <label class="product-row" data-name="Wall Mounted Soap Holder">
+        <input type="checkbox">
+        <span class="product-name">Wall Mounted Soap Holder</span>
+        <span class="badge">13778</span>
+        <img src="assets/product_13778.png" alt="">
+      </label>
+    </div>
+    <div class="drawer-foot">
+      <div class="records">
+        <svg class="ic"><use href="#i-first"/></svg><svg class="ic"><use href="#i-last"/></svg>
+        <span id="records-text">Showing <b>1</b> to <b>1</b> of <b>1</b> records</span>
+        <select><option>10</option><option>25</option><option>50</option></select>
+      </div>
+      <div class="foot-actions">
+        <button type="button" class="reset" id="product-reset">Reset</button>
+        <button type="button" class="apply" id="product-apply">Apply</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="assets/icons.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
