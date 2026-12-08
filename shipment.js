@@ -76,14 +76,20 @@
     extraButtons: `<button type="button" class="action generate" disabled>${DD.icon("excel-solid")}Generate Export CSV</button>`
   });
 
-  // Sample data uses DD-MM-YYYY and "phone".
-  const iso = v => v ? v.split("-").reverse().join("-") : "";
-  ShipmentPage.setData((window.SHIPMENT_DATA || []).map(o => ({
+  // Database and sample rows use DD-MM-YYYY and "phone".
+  const iso = v => /^\d{2}-\d{2}-\d{4}$/.test(v) ? v.split("-").reverse().join("-") : v || "";
+  const adapt = o => ({
     ...o,
     mobile: o.phone,
     orderDate: iso(o.orderDate),
     confirmDate: iso(o.confirmDate),
     awbDate: iso(o.awbDate),
     pickupDate: iso(o.pickupDate)
-  })));
+  });
+
+  // Rows come from the database (data-loader.js); the sample file is the fallback when it is empty or unreachable.
+  Promise.resolve(window._dropdashDBReady).catch(() => {}).then(() => {
+    const rows = window._dropdashDBOrders?.length ? window._dropdashDBOrders : window.SHIPMENT_DATA || [];
+    ShipmentPage.setData(rows.map(adapt));
+  });
 })();
