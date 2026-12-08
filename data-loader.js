@@ -37,7 +37,24 @@
 
   async function loadDropdashFromTurso() {
     try {
-      const rows = await tursoQuery('SELECT * FROM dropdash_shipments ORDER BY id DESC');
+      const [rows, analytics] = await Promise.all([
+        tursoQuery('SELECT * FROM dropdash_shipments ORDER BY id DESC'),
+        tursoQuery('SELECT * FROM dropdash_analytics ORDER BY id').catch(() => [])
+      ]);
+
+      if (analytics.length) {
+        window._dropdashAnalytics = analytics.map(a => ({
+          id: parseInt(a.id, 10),
+          storeName: a.store_name,
+          syncedOrders: parseInt(a.synced_orders, 10) || 0,
+          margin: parseFloat(a.margin) || 0,
+          deliveredPct: parseFloat(a.delivered_pct) || 0,
+          rtoPct: parseFloat(a.rto_pct) || 0,
+          ndrPct: parseFloat(a.ndr_pct) || 0
+        }));
+        console.log('[Turso] Loaded ' + analytics.length + ' dropdash analytics stores');
+      }
+
       if (!rows.length) {
         console.log('[Turso] No dropdash shipments found, using fallback.');
         return;
