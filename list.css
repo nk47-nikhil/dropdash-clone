@@ -1,0 +1,126 @@
+/* List pages (Orders, Shipment). Shared shell styles live in base.css.
+   Sizes are CSS px (reference screenshots / 1.25). */
+
+html { background: #fff; }
+.content { padding: calc(var(--header) + 12px) 25px 32px 16px; }
+
+.panel { background: #fff; border: 1px solid #dcdcdc; border-radius: 16px; box-shadow: 0 10px 24px rgba(0, 0, 0, .045); }
+
+/* ---------- Filters ---------- */
+.filters { position: relative; z-index: 4; }
+.filters-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 57px; padding: 0 16px; font-size: 16px; color: #000; }
+.filters-toggle .ic { width: 15.5px; height: 15.5px; position: relative; top: -5px; }
+.filters-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+.filters-body > form { overflow: hidden; min-height: 0; padding: 0 16px; }
+.filters.open .filters-body { grid-template-rows: 1fr; visibility: visible; }
+.filters.settled .filters-body > form { overflow: visible; } /* lets the calendar and store menu escape */
+
+.filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px 24px; margin-top: -6px; padding-top: 1px; }
+.filter-grid [hidden] { display: none; }
+.field > span { display: block; padding-left: 4px; margin-bottom: 7px; font-size: 12.5px; font-weight: 600; line-height: 20px; color: var(--slate); }
+.field .box, .field input, .field select { width: 100%; height: 32px; border: 1px solid #ced4da; border-radius: 8px; background-color: #fff; font-size: 12px; color: #444; }
+.field input { padding: 0 12px; }
+.field input::placeholder { color: #adb2bd; }
+.field select { appearance: none; padding: 0 36px 0 12px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23222' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; }
+.field option { font-size: 12px; background: #fff; }
+.field input:focus, .field select:focus { border-color: #8c5fd0; box-shadow: 0 0 0 1px #8c5fd0; }
+
+.date-field { position: relative; margin-bottom: 4px; }
+.date-field [id^="date-label"].placeholder { color: #adb2bd; }
+/* The original indents this one label. */
+.field[data-filter="pickupDate"] > span { padding-left: 17px; }
+.date-field .box { display: flex; align-items: center; padding: 0 7px; }
+.date-field.open .box { border-color: #8c5fd0; box-shadow: 0 0 0 1px #8c5fd0; }
+.date-open { display: flex; align-items: center; gap: 3px; flex: 1; height: 100%; text-align: left; }
+.date-open .ic { width: 14px; height: 14px; color: var(--purple); }
+.date-clear { display: flex; color: var(--purple); }
+.date-clear .ic { width: 15px; height: 15px; }
+.date-field .calendar { top: calc(100% + 10px); left: 0; background: #fff; }
+
+.store-field { position: relative; }
+.store-field input::placeholder { color: #8d8d8d; }
+.store-field input { height: 31px; border-radius: 4px; padding: 0 36px 0 8px; font-size: 13.75px; }
+.store-field input:focus { border: 1px solid var(--purple); box-shadow: 0 0 0 1px var(--purple); }
+.store-field > .ic { position: absolute; right: 7px; bottom: 6px; width: 20px; height: 20px; color: #ccc; pointer-events: none; }
+.store-field:focus-within > .ic { color: #555; }
+.store-options { position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 3px 0; background: #fff; border-radius: 4px; box-shadow: 0 2px 10px rgba(0, 0, 0, .14); z-index: 10; }
+.store-options[hidden] { display: none; }
+.store-options button { display: block; width: 100%; height: 29px; padding: 0 5px; text-align: left; background: #757575; color: #fff; font-size: 12px; font-weight: 600; }
+.store-options p { padding: 6px; text-align: center; color: #999; font-size: 12px; }
+
+.filter-actions { display: flex; justify-content: flex-end; gap: 4px; padding: 5px 0 31px; }
+.filter-actions button { width: 95px; height: 33px; border-radius: 8px; color: #fff; font-size: 12px; font-weight: 600; box-shadow: 0 3px 7px rgba(0, 0, 0, .12); }
+.btn-reset { background: #8392ab; }
+.btn-apply { background: var(--purple); width: 96px !important; }
+.filter-actions button:hover { filter: brightness(1.08); }
+
+/* ---------- List panel ---------- */
+.list { margin-top: 17px; min-height: 412px; padding: 15px 0 0; display: flex; flex-direction: column; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; min-height: 34px; padding: 0 23px; }
+.pill, .action { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 34px; border: 1px solid var(--purple); border-radius: 8px; color: var(--purple); font-size: 12px; font-weight: 600; letter-spacing: -.2px; white-space: nowrap; }
+.pill { padding: 0 32px; white-space: pre; gap: 0; }
+.pill b { font-weight: 600; }
+.toolbar-actions { display: flex; gap: 20px; margin-left: auto; }
+.action { width: 140px; }
+.action .ic { width: 11px; height: 11px; }
+.action.export:hover { background: var(--purple); color: #fff; }
+.action.cancel, .action.delete { width: 106px; border-color: #ff9d9d; color: #ff6b6b; }
+.action.delete { width: 101px; }
+.action.confirm { width: 111px; }
+.action.bulkPay { width: 129px; }
+.action.generate { width: 193px; margin-right: -12px; }
+.action:disabled { cursor: default; border-color: #e2dcef; color: #d8cbea; }
+.action.cancel:disabled, .action.delete:disabled { border-color: #ffdada; color: #ffc6c6; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 29px 28px 0; }
+.tabs button { height: 34px; padding: 0 8px; border-radius: 8px; font-size: 16px; letter-spacing: -.35px; color: var(--slate); white-space: nowrap; transition: box-shadow .2s; }
+.tabs button[aria-selected="true"] { background: #fff; box-shadow: 0 2px 11px rgba(0, 0, 0, .2); }
+
+/* ---------- Table ---------- */
+.table-scroll { flex: 1 0 auto; margin: 27px 17px 4px; overflow-x: auto; display: flex; flex-direction: column; align-items: flex-start; }
+.table-scroll::-webkit-scrollbar { height: 5px; }
+.table-scroll::-webkit-scrollbar-thumb { background: #ababab; border-radius: 99px; }
+table { width: 100%; flex: none; border-collapse: collapse; }
+th { height: 40px; padding: 0 8px; background: #e5e5ea; border-left: 2px solid #fff; text-align: left; font-size: 14px; font-weight: 600; color: #6b7894; white-space: nowrap; }
+th:first-child { border-left: 0; }
+th.narrow, td.narrow { width: 30px; padding: 0 6px; }
+th[data-sort] { cursor: pointer; user-select: none; }
+.sort { margin-left: 5px; font-weight: 400; font-size: 14px; letter-spacing: -.5px; color: #b9bcc7; }
+.sort i { font-style: normal; }
+th.asc .sort i:first-child, th.desc .sort i:last-child { color: var(--purple); }
+th input, td input { width: 13px; height: 13px; vertical-align: middle; accent-color: var(--purple); position: relative; top: -5px; }
+td input { top: 0; }
+td { height: 39px; padding: 4px 10px; border-bottom: 1px solid #eee; font-size: 12.8px; color: #222; white-space: nowrap; }
+td.empty { text-align: center; color: #000; border-bottom: 0; height: 40px; }
+.row-btn { display: inline-flex; color: #333; }
+.row-btn .ic { width: 20px; height: 20px; transition: transform .2s; }
+.row-btn[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.view-btn { border: 1px solid var(--purple); border-radius: 6px; padding: 1px 12px; color: var(--purple); font-size: 12px; }
+tr.detail td { background: #fafafe; white-space: normal; }
+
+.table-foot { width: 100%; display: flex; align-items: flex-start; gap: 9px; padding: 21px 0 24px; flex: none; }
+/* The original scrolls by a few px, which shows its long grey scrollbar. Only the footer is widened, so no column gets cut. */
+.table-scroll.bar .table-foot { width: calc(100% + 12px); }
+.page-size { position: relative; margin-left: -1px; }
+.page-size-btn { width: 80px; height: 43px; border: 2px solid var(--purple); border-radius: 999px; font-size: 12px; font-weight: 700; color: #6b7894; box-shadow: 0 3px 8px rgba(0, 0, 0, .12); }
+.page-size-btn::after { content: ''; display: inline-block; margin-left: 6px; vertical-align: middle; border: 4px solid transparent; border-top-color: currentColor; border-bottom-width: 0; }
+/* Opens upwards: hanging below, the hidden menu gave the table a vertical scrollbar. */
+.page-size-menu { bottom: 48px; left: 0; width: 80px; padding: 4px 0; border: 1px solid #e3e3ea; }
+.page-size-menu button { display: block; width: 100%; height: 30px; font-size: 12px; font-weight: 600; color: #6b7894; }
+.page-size-menu button:hover { background: var(--field); color: var(--purple); }
+.showing { font-size: 16px; color: #000; line-height: 24px; margin-top: 16px; }
+.page-nav { margin-left: auto; margin-top: 8px; display: flex; gap: 8px; }
+.page-nav[hidden] { display: none; }
+.page-nav button { border: 1px solid #ced4da; border-radius: 8px; padding: 3px 14px; font-size: 12px; font-weight: 600; color: var(--slate); }
+.page-nav button:disabled { opacity: .4; cursor: default; }
+
+/* ---------- Narrower viewports (higher browser zoom) ---------- */
+@media (max-width: 1100px) {
+  .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pill { padding: 0 18px; }
+}
+@media (max-width: 850px) {
+  .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

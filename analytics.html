@@ -6,75 +6,10 @@
   <title>Dropdash - Analytics</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="analytics.css">
 </head>
-<body>
-
-  <!-- ===== Header ===== -->
-  <header class="header">
-    <a href="analytics.html" class="logo"><img src="assets/dropdash_logo_dark.png" alt="dropdash"></a>
-    <span class="logo-divider"></span>
-    <span class="tagline">B2B Marketplace</span>
-
-    <div class="search" id="search">
-      <button type="button" class="search-type" data-pop="search-menu">
-        <span id="search-type-label">Phone No</span>
-        <svg class="ic"><use href="#i-down"/></svg>
-      </button>
-      <span class="search-sep"></span>
-      <input type="text" id="search-input" placeholder="Enter Phone No" autocomplete="off">
-      <button type="button" class="search-btn" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
-
-      <div class="pop search-menu" id="search-menu">
-        <button type="button">DD Id</button>
-        <button type="button">Order Id</button>
-        <button type="button">Phone No</button>
-        <button type="button">AWB No</button>
-      </div>
-    </div>
-
-    <div class="header-right">
-      <div class="welcome">Welcome, <b>Niishant</b></div>
-      <button type="button" class="icon-btn" data-drawer="help-drawer" aria-label="Get Help"><svg class="ic"><use href="#i-support"/></svg></button>
-      <button type="button" class="icon-btn" data-pop="profile-menu" aria-label="Profile"><svg class="ic"><use href="#i-person"/></svg></button>
-    </div>
-
-    <div class="pop profile-menu" id="profile-menu">
-      <div class="profile-title">Profile</div>
-      <ul class="profile-info">
-        <li>ID : 7088</li>
-        <li>User Name : Niishant Bhaskar</li>
-        <li>Ph. No. : 9548833953</li>
-        <li>Email : royalnishant934@gmail.com</li>
-      </ul>
-      <button type="button"><svg class="ic"><use href="#i-billing"/></svg>Billing Address</button>
-      <button type="button"><svg class="ic"><use href="#i-rupee"/></svg>Payments</button>
-      <button type="button"><svg class="ic"><use href="#i-database"/></svg>GST Details</button>
-      <button type="button"><svg class="ic"><use href="#i-calculate"/></svg>Calculator</button>
-      <button type="button"><svg class="ic"><use href="#i-lock"/></svg>Change Password</button>
-      <button type="button" class="logout"><svg class="ic"><use href="#i-logout"/></svg>Logout</button>
-    </div>
-  </header>
-
-  <!-- ===== Sidebar (expands on hover) ===== -->
-  <nav class="sidebar">
-    <a href="#"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
-    <a href="analytics.html" class="active"><svg class="ic"><use href="#i-analytics"/></svg><span>Analytics</span></a>
-    <a href="#"><svg class="ic"><use href="#i-orders"/></svg><span>Orders</span></a>
-    <a href="index.html"><svg class="ic"><use href="#i-shipment"/></svg><span>Shipment</span></a>
-    <a href="#"><svg class="ic"><use href="#i-ext-orders"/></svg><span>External Orders</span></a>
-    <a href="#"><svg class="ic"><use href="#i-ext-shipment"/></svg><span>External Shipment</span></a>
-    <a href="#"><svg class="ic"><use href="#i-manage"/></svg><span>Manage Product</span></a>
-    <a href="#"><svg class="ic"><use href="#i-flame"/></svg><span>Winning Ads</span></a>
-    <a href="#"><svg class="ic"><use href="#i-source"/></svg><span>Source A Product</span></a>
-    <a href="#"><svg class="ic"><use href="#i-rto"/></svg><span>RTO Intelligence<svg class="caret"><use href="#i-caret"/></svg></span></a>
-    <a href="#"><svg class="ic"><use href="#i-ndr"/></svg><span>NDR</span></a>
-    <!-- Labels below are placeholders: they are off-screen in the reference screenshots -->
-    <a href="#"><svg class="ic"><use href="#i-billing"/></svg><span>Billing</span></a>
-    <a href="#"><svg class="ic"><use href="#i-storefront"/></svg><span>Store</span></a>
-    <a href="#"><svg class="ic"><use href="#i-downloads"/></svg><span>Downloads</span></a>
-    <a href="#"><svg class="ic"><use href="#i-settings"/></svg><span>Settings</span></a>
-  </nav>
+<body data-page="analytics" data-search="Phone No">
 
   <!-- ===== Content ===== -->
   <main class="content">
@@ -101,25 +36,7 @@
             </button>
             <button type="button" class="date-clear" id="date-clear" aria-label="Clear dates"><svg class="ic"><use href="#i-trash"/></svg></button>
           </div>
-          <div class="pop calendar" id="calendar">
-            <ul class="presets">
-              <li><button type="button" data-preset="today">Today</button></li>
-              <li><button type="button" data-preset="yesterday">Yesterday</button></li>
-              <li><button type="button" data-preset="lastWeek">Last Week</button></li>
-              <li><button type="button" data-preset="last7">Last 7 Days</button></li>
-              <li><button type="button" data-preset="thisMonth">This Month</button></li>
-              <li><button type="button" data-preset="lastMonth">Last Month</button></li>
-            </ul>
-            <div class="month">
-              <div class="month-head">
-                <div id="month-title"></div>
-                <div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-              </div>
-              <div class="days" id="days"></div>
-            </div>
-            <button type="button" class="cal-nav prev" data-step="-1" aria-label="Previous month"></button>
-            <button type="button" class="cal-nav next" data-step="1" aria-label="Next month"></button>
-          </div>
+          <div class="pop calendar" id="calendar"></div>
         </div>
       </div>
     </div>
@@ -201,22 +118,7 @@
     </section>
   </main>
 
-  <!-- ===== Drawers ===== -->
-  <div class="overlay" id="overlay"></div>
-
-  <aside class="drawer help" id="help-drawer">
-    <div class="drawer-head"><h2>Get Help</h2><button type="button" class="drawer-close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
-    <div class="help-row">
-      <svg class="ic"><use href="#i-call"/></svg>
-      <div><span>Call Us</span><a href="tel:+919205055525">+91-9205055525</a></div>
-      <small>Mon - Sat, 10am - 7pm</small>
-    </div>
-    <div class="help-row">
-      <svg class="ic"><use href="#i-mail"/></svg>
-      <div><span>Mail Us</span><a href="mailto:support@dropdash.co">support@dropdash.co</a></div>
-    </div>
-  </aside>
-
+  <!-- ===== Drawers (overlay and Get Help come from layout.js) ===== -->
   <aside class="drawer product" id="product-drawer">
     <div class="drawer-head"><h2>Product Search</h2><button type="button" class="drawer-close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
     <div class="product-search"><svg class="ic"><use href="#i-search"/></svg><input type="text" id="product-query" placeholder="Search by product name" autocomplete="off"></div>
@@ -242,6 +144,7 @@
   </aside>
 
   <script src="assets/icons.js"></script>
+  <script src="layout.js"></script>
   <script src="analytics.js"></script>
 </body>
 </html>
