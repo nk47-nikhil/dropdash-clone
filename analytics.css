@@ -17,8 +17,9 @@ h1 { font-size: 24px; font-weight: 600; letter-spacing: -1px; position: relative
 .placeholder { color: #6c6f78; }
 .store .chevron { width: 24px; height: 24px; color: #c4c4cc; transition: transform .2s, color .2s; }
 .store.open .chevron { color: #222; }
-.store-menu { top: 46px; left: 39px; width: 264px; }
-.store-menu button { width: 100%; height: 48px; padding: 0 14px; text-align: left; border-radius: 8px; background: #f5effd; color: var(--purple); white-space: nowrap; }
+.store-menu { top: 44px; right: 0; left: auto; width: 240px; padding: 6px; display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; }
+.store-menu button { width: 100%; height: 42px; padding: 0 14px; text-align: left; border-radius: 8px; background: transparent; color: #333; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+.store-menu button:hover { background: #f5effd; color: var(--purple); }
 
 .date .control-btn { width: 195px; padding: 0 14px; }
 .date-open { display: flex; align-items: center; gap: 10px; flex: 1; height: 100%; white-space: nowrap; font-size: 16px; color: var(--slate); }

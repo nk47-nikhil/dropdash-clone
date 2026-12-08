@@ -68,7 +68,7 @@
 
   window.ShipmentPage = DD.listPage({
     name: "shipment",
-    stores: ["My Store-(79181)-(Active)"],
+    stores: ["DesiCart India", "TrendBazaar IN", "UrbanKart India", "VibeMart Express", "My Store-(79181)-(Active)"],
     filters: FILTERS,
     columns: COLUMNS,
     tabs: TABS,
