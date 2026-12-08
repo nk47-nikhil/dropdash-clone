@@ -1,7 +1,10 @@
 // Dropdash Shipment Page Logic - 400 Rich Orders with Delivered as Majority Sorted Chronologically
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  if (window._dropdashDBReady) {
+    try { await window._dropdashDBReady; } catch (e) { /* fallback data used */ }
+  }
   // 1. 400 Orders Dataset Sorted by Date (30-11-2026 down to 01-11-2026)
-  const ORDERS_DATA = [
+  const FALLBACK_ORDERS = [
   {
     "id": 1400,
     "orderDate": "30-11-2026",
@@ -6803,6 +6806,9 @@ document.addEventListener("DOMContentLoaded", () => {
     "status": "Delivered"
   }
 ];
+  const ORDERS_DATA = (Array.isArray(window._dropdashDBOrders) && window._dropdashDBOrders.length)
+    ? window._dropdashDBOrders
+    : FALLBACK_ORDERS;
 
   let currentTab = "Delivered";
   const savedTab = localStorage.getItem("dropdash_status_tab");
